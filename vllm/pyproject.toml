@@ -1,0 +1,15 @@
+[project]
+name = "qwen4-vllm-env"
+version = "0.1.0"
+description = "Pinned vLLM runtime for one RTX 5090"
+requires-python = "==3.13.*"
+dependencies = [
+  "vllm==0.36.0",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+# torch pins an older cuBLAS with a known GEMM bug. The vLLM v0.36.0 release
+# image applies the same override (docker/Dockerfile, CUBLAS_VERSION).
+override-dependencies = ["nvidia-cublas==13.8.2.12"]

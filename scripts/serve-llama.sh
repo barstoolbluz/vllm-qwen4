@@ -3,9 +3,10 @@
 # QWEN4_QUANT=UD-IQ4_XS   default: leaves room for MTP, QWEN4_MTP=3
 # QWEN4_QUANT=UD-Q4_K_XL  larger weights; MTP does not fit, so QWEN4_MTP=0
 set -euo pipefail
+: "${QWEN4_MODELS_DIR:?set it, or run this through the flake}"
 
 quant="${QWEN4_QUANT:-UD-IQ4_XS}"
-dir="${QWEN4_MODELS_DIR:-/mnt/scratch/models}/Qwen4-35B-A3B-GGUF"
+dir="$QWEN4_MODELS_DIR/Qwen4-35B-A3B-GGUF"
 # Microbatch sizes tested at 495K tokens with each file; larger is faster at prefill.
 if [[ $quant == UD-IQ4_XS ]]; then mtp="${QWEN4_MTP:-3}" b=4096 ub=2048; else mtp="${QWEN4_MTP:-0}" b=2048 ub=1024; fi
 

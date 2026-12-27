@@ -2,8 +2,9 @@
 # Download pinned model revisions and verify each large file's SHA-256.
 # Usage: fetch-models [nvfp4] [q4_k_xl] [iq4_xs]   (default: all)
 set -euo pipefail
+: "${QWEN4_MODELS_DIR:?set it, or run this through the flake}"
 
-MODELS_DIR="${QWEN4_MODELS_DIR:-/mnt/scratch/models}"
+MODELS_DIR=$QWEN4_MODELS_DIR
 HF=https://huggingface.co
 
 NVFP4_REPO=local-inference-lab/Qwen4-35B-A3B-NVFP4

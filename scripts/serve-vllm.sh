@@ -8,8 +8,9 @@
 #
 # Text only: the wheel's vision kernels need driver R595 or newer.
 set -euo pipefail
+: "${QWEN4_MODELS_DIR:?set it, or run this through the flake}"
 
-model="${QWEN4_VLLM_MODEL:-${QWEN4_MODELS_DIR:-/mnt/scratch/models}/Qwen4-35B-A3B-NVFP4}"
+model="${QWEN4_VLLM_MODEL:-$QWEN4_MODELS_DIR/Qwen4-35B-A3B-NVFP4}"
 mtp="${QWEN4_MTP:-2}"
 # A fixed KV cache size. Automatic sizing takes all spare VRAM (8 GiB here) and
 # the sparse-attention prefill workspace then fails to allocate.

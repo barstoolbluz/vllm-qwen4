@@ -22,6 +22,9 @@
       uv2nix,
     }:
     let
+      # Where model files are stored. Edit this, or set QWEN4_MODELS_DIR at run time.
+      modelsDir = "/mnt/scratch/models";
+
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
@@ -44,6 +47,9 @@
           uv2nix
           ;
       };
+      setModelsDir = ''
+        export QWEN4_MODELS_DIR="''${QWEN4_MODELS_DIR:-${modelsDir}}"
+      '';
       fetch-models = pkgs.writeShellApplication {
         name = "fetch-models";
         runtimeInputs = with pkgs; [
@@ -52,17 +58,17 @@
           coreutils
           findutils
         ];
-        text = builtins.readFile ./scripts/fetch-models.sh;
+        text = setModelsDir + builtins.readFile ./scripts/fetch-models.sh;
       };
       serve-vllm = pkgs.writeShellApplication {
         name = "serve-vllm";
         runtimeInputs = [ vllm ];
-        text = builtins.readFile ./scripts/serve-vllm.sh;
+        text = setModelsDir + builtins.readFile ./scripts/serve-vllm.sh;
       };
       serve-llama = pkgs.writeShellApplication {
         name = "serve-llama";
         runtimeInputs = [ llama-cpp ];
-        text = builtins.readFile ./scripts/serve-llama.sh;
+        text = setModelsDir + builtins.readFile ./scripts/serve-llama.sh;
       };
     in
     {
@@ -87,6 +93,7 @@
         ];
         # Prompt text for bench/: the pinned llama.cpp source tree.
         QWEN4_CORPUS = llama-cpp.unwrapped.src;
+        shellHook = setModelsDir;
       };
 
       formatter.${system} = pkgs.nixfmt;
